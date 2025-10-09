@@ -1,0 +1,29 @@
+<div class="products-container">
+  <h1>Our Products</h1>
+
+  <!-- Search functionality -->
+  <div class="search-section">
+    <input
+      type="text"
+      placeholder="Search products..."
+      (input)="searchProducts($event)"
+      class="search-input"
+    />
+  </div>
+
+  <!-- Product Grid -->
+  <div class="product-grid">
+    <div
+      *ngFor="let product of filteredProducts"
+      class="product-card"
+      (click)="goToProduct(product.id)"
+    >
+      <h3>{{ product.name }}</h3>
+      <p>{{ product.description }}</p>
+      <span class="price">${{ product.price }}</span>
+      <a [routerLink]="['/product', product.id]" class="view-link">
+        View Details
+      </a>
+    </div>
+  </div>
+</div>

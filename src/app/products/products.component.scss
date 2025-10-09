@@ -1,0 +1,127 @@
+.products-container {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.search-section {
+  margin-bottom: 2rem;
+
+  .search-input {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+
+    &:focus {
+      outline: none;
+      border-color: #007bff;
+      box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+    }
+
+    &::placeholder {
+      color: #6c757d;
+    }
+  }
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.product-card {
+  border: 1px solid #ddd;
+  padding: 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-color: #007bff;
+  }
+
+  h3 {
+    margin: 0 0 1rem 0;
+    color: #333;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0 0 1rem 0;
+    color: #6c757d;
+    line-height: 1.5;
+  }
+
+  .price {
+    font-weight: bold;
+    color: #28a745;
+    font-size: 1.25rem;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .view-link {
+    display: inline-block;
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border: 1px solid #007bff;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: #007bff;
+      color: white;
+      text-decoration: none;
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .products-container {
+    padding: 1rem;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .product-card {
+    padding: 1rem;
+  }
+}
+
+// Loading state (for future use)
+.loading {
+  text-align: center;
+  padding: 2rem;
+  color: #6c757d;
+}
+
+// Empty state (for future use)
+.no-products {
+  text-align: center;
+  padding: 3rem;
+  color: #6c757d;
+
+  h3 {
+    margin-bottom: 1rem;
+    color: #495057;
+  }
+
+  p {
+    margin-bottom: 0;
+  }
+}

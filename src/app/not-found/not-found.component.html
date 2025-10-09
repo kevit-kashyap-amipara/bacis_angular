@@ -1,0 +1,248 @@
+<div class="not-found-container">
+  <!-- 1. INTERPOLATION EXAMPLES -->
+  <section class="interpolation-section">
+    <h1>{{ pageTitle }}</h1>
+    <p>{{ errorMessage }}</p>
+    <p>Welcome, {{ userName }}!</p>
+    <p>Current Year: {{ currentYear }}</p>
+    <p>Current Time: {{ getCurrentTime() }}</p>
+    <p>Mathematical Expression: {{ 10 + 5 }}</p>
+    <p>String Concatenation: {{ "Hello " + userName + "!" }}</p>
+  </section>
+
+  <!-- 2. PROPERTY BINDING EXAMPLES -->
+  <section class="property-binding-section">
+    <h2>Property Binding Examples</h2>
+
+    <!-- Button disabled property -->
+    <button [disabled]="isButtonDisabled">
+      {{ isButtonDisabled ? "Disabled Button" : "Enabled Button" }}
+    </button>
+
+    <!-- Image properties -->
+    <img [src]="imageUrl" [alt]="imageAlt" [width]="300" [height]="200" />
+
+    <!-- Input value property -->
+    <input [value]="inputValue" type="text" />
+
+    <!-- Dynamic href -->
+    <a [href]="'mailto:support@example.com?subject=' + pageTitle"
+      >Contact Support</a
+    >
+
+    <!-- innerHTML property -->
+    <div [innerHTML]="'<strong>Dynamic HTML:</strong> ' + errorMessage"></div>
+  </section>
+
+  <!-- 3. ATTRIBUTE BINDING EXAMPLES -->
+  <section class="attribute-binding-section" [attr.id]="customId">
+    <h2>Attribute Binding Examples</h2>
+
+    <!-- Custom attributes -->
+    <div [attr.data-test-id]="dataTestId">Test Element</div>
+
+    <!-- Aria attributes for accessibility -->
+    <nav [attr.aria-label]="ariaLabel">
+      <button [attr.aria-pressed]="isError">Toggle Error State</button>
+    </nav>
+
+    <!-- Conditional attributes -->
+    <input
+      [attr.required]="isError ? 'required' : null"
+      [attr.placeholder]="
+        'Enter your ' + (isError ? 'error' : 'normal') + ' message'
+      "
+    />
+
+    <!-- Colspan attribute -->
+    <table>
+      <tr>
+        <td [attr.colspan]="isError ? 3 : 2">Dynamic Colspan</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- 4. CLASS BINDING EXAMPLES -->
+  <section class="class-binding-section">
+    <h2>Class Binding Examples</h2>
+
+    <!-- Single class binding -->
+    <div [class.error]="isError">Single Class Binding</div>
+    <div [class.warning]="isWarning">Warning Class</div>
+
+    <!-- Multiple classes with object -->
+    <div [class]="cssClasses">Multiple Classes Object</div>
+
+    <!-- Class with string expression -->
+    <div [class]="'base-class ' + (isError ? 'error-class' : 'normal-class')">
+      Dynamic Class String
+    </div>
+
+    <!-- Conditional class -->
+    <div [class.highlight]="errorLevel === 'high'">
+      Highlighted if error level is high
+    </div>
+  </section>
+
+  <!-- 5. STYLE BINDING EXAMPLES -->
+  <section class="style-binding-section">
+    <h2>Style Binding Examples</h2>
+
+    <!-- Single style property -->
+    <div [style.color]="textColor">Single Style Property</div>
+    <div [style.background-color]="backgroundColor">Background Color</div>
+    <div [style.font-size.px]="20">Font Size with Unit</div>
+
+    <!-- Multiple styles with object -->
+    <div [style]="dynamicStyles">Multiple Styles Object</div>
+
+    <!-- Conditional styles -->
+    <div [style.border]="isError ? '2px solid red' : '1px solid gray'">
+      Conditional Border
+    </div>
+
+    <!-- Style with units -->
+    <div
+      [style.width.%]="isError ? 100 : 50"
+      [style.height.px]="isError ? 100 : 50"
+    >
+      Dynamic Dimensions
+    </div>
+  </section>
+
+  <!-- 6. TWO-WAY BINDING EXAMPLES -->
+  <section class="two-way-binding-section">
+    <h2>Two-way Binding Examples</h2>
+
+    <!-- Basic text input -->
+    <div class="example-group">
+      <h3>1. Text Input with ngModel</h3>
+      <label>Type something (ngModel):</label>
+      <input [(ngModel)]="userInput" type="text" placeholder="Type here..." />
+      <p>You typed: {{ userInput }}</p>
+    </div>
+
+    <!-- Email input -->
+    <div class="example-group">
+      <h3>2. Email Input</h3>
+      <label>Email:</label>
+      <input [(ngModel)]="userEmail" type="email" placeholder="Enter email" />
+      <p>
+        Email: <strong>{{ userEmail }}</strong>
+      </p>
+      <p>Valid email format: {{ userEmail.includes("@") ? "Yes" : "No" }}</p>
+    </div>
+
+    <!-- Number input -->
+    <div class="example-group">
+      <h3>3. Number Input</h3>
+      <label>Age:</label>
+      <input [(ngModel)]="userAge" type="number" min="1" max="100" />
+      <p>
+        Age: <strong>{{ userAge }}</strong>
+      </p>
+      <p>
+        Category:
+        {{ userAge < 18 ? "Minor" : userAge < 65 ? "Adult" : "Senior" }}
+      </p>
+    </div>
+
+    <!-- Checkbox -->
+    <div class="example-group">
+      <h3>4. Checkbox</h3>
+      <label>
+        <input [(ngModel)]="isSubscribed" type="checkbox" />
+        Subscribe to newsletter
+      </label>
+      <p>
+        Subscription status:
+        <strong>{{ isSubscribed ? "Subscribed" : "Not subscribed" }}</strong>
+      </p>
+    </div>
+
+    <!-- Select dropdown -->
+    <div class="example-group">
+      <h3>5. Select Dropdown</h3>
+      <label>Favorite Color:</label>
+      <select [(ngModel)]="selectedColor">
+        <option value="red">Red</option>
+        <option value="blue">Blue</option>
+        <option value="green">Green</option>
+        <option value="yellow">Yellow</option>
+      </select>
+      <p>
+        Selected color: <strong>{{ selectedColor }}</strong>
+      </p>
+      <div class="color-preview" [style.background-color]="selectedColor"></div>
+    </div>
+
+    <!-- Textarea -->
+    <div class="example-group">
+      <h3>6. Textarea</h3>
+      <label>Message:</label>
+      <textarea [(ngModel)]="userMessage" rows="3" cols="30"></textarea>
+      <p>
+        Message: <strong>{{ userMessage }}</strong>
+      </p>
+      <p>Word count: {{ userMessage.split(" ").length }}</p>
+    </div>
+
+    <!-- Range slider -->
+    <div class="example-group">
+      <h3>7. Range Slider</h3>
+      <label>Value: {{ sliderValue }}</label>
+      <input [(ngModel)]="sliderValue" type="range" min="0" max="100" />
+      <p>
+        Slider value: <strong>{{ sliderValue }}</strong>
+      </p>
+      <div class="progress-bar">
+        <div class="progress" [style.width.%]="sliderValue"></div>
+      </div>
+    </div>
+
+    <!-- Manual two-way binding (without ngModel) -->
+    <div class="example-group">
+      <h3>8. Manual Two-way Binding</h3>
+      <label>Manual binding:</label>
+      <input
+        [value]="manualInput"
+        (input)="onInputChange($event)"
+        type="text"
+        placeholder="Enter text manually"
+      />
+      <p>
+        Manual input value: <strong>{{ manualInput }}</strong>
+      </p>
+      <p>This is equivalent to [(ngModel)]</p>
+
+      <!-- Show the difference between both approaches -->
+      <div
+        style="
+          background-color: #e9ecef;
+          padding: 10px;
+          margin-top: 10px;
+          border-radius: 4px;
+        "
+      >
+        <h4>Comparison:</h4>
+        <p>
+          ngModel value: <strong>{{ userInput }}</strong>
+        </p>
+        <p>
+          Manual binding value: <strong>{{ manualInput }}</strong>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE SECTION -->
+  <section class="interactive-section">
+    <h2>Interactive Examples</h2>
+    <button (click)="toggleError()">Toggle Error State</button>
+    <button (click)="isButtonDisabled = !isButtonDisabled">
+      Toggle Button State
+    </button>
+    <p>Current Error State: {{ isError }}</p>
+    <p>Button Disabled: {{ isButtonDisabled }}</p>
+  </section>
+</div>
